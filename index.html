@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Získej Mince</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <button class="icon-btn" id="backBtn" aria-label="Zpět">←</button>
+      <h1>Získej Mince</h1>
+      <button class="icon-btn" id="historyBtn" aria-label="Historie">⟲</button>
+    </header>
+
+    <main class="screen">
+      <section class="balance-card">
+        <div class="balance-row">
+          <img src="/assets/coin.svg" class="coin" alt="Mince" />
+          <div class="balance">
+            <div class="label">Zůstatek mincí</div>
+            <div class="value"><span id="balanceValue">0</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="send-card">
+        <div class="send-header">Poslat někomu jinému</div>
+        <div class="send-body">
+          <div class="input-row">
+            <label for="sendUser" class="input-label">Uživatelské jméno</label>
+            <input id="sendUser" type="text" placeholder="např. @uzivatel" inputmode="text" autocomplete="off" />
+          </div>
+          <div class="hint">Volitelné. Když vyplníte, mince budou odeslány tomuto uživateli.</div>
+        </div>
+      </section>
+
+      <section class="buy-card">
+        <h2>Dobít</h2>
+        <div class="grid" id="presetGrid">
+          <!-- Presety renderuje JS -->
+        </div>
+
+        <div class="custom">
+          <label for="customAmount" class="input-label">Vlastní počet mincí</label>
+          <div class="custom-row">
+            <img src="/assets/coin.svg" class="coin sm" alt="Mince" />
+            <input id="customAmount" type="number" inputmode="numeric" pattern="[0-9]*" min="1" step="1" placeholder="Zadejte množství" />
+          </div>
+          <div class="price-row">
+            <span>Cena</span>
+            <strong id="customPrice">$0.00</strong>
+          </div>
+          <div class="save-note">Zkus dobíjet na <a target="_blank" rel="noopener" href="https://www.tiktok.com/coin">tiktok.com/coin</a> a ušetří 25 %.</div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <button id="topUpBtn" class="primary">Dobít</button>
+    </footer>
+  </div>
+
+  <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card">
+      <h3 id="confirmTitle">Posláno</h3>
+      <p class="confirm-text">
+        Mince budou obdrženy do 5 minut.
+      </p>
+      <div class="countdown"><span id="countdown">05:00</span></div>
+      <button class="secondary" id="closeModal">Zavřít</button>
+    </div>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
