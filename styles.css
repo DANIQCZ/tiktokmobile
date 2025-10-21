@@ -1,0 +1,111 @@
+/* Base Reset and Typography */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color: #111;
+  background: #fafafa;
+}
+
+:root {
+  --bg: #f6f6f7;
+  --card: #fff;
+  --card-gray: #f1f1f3;
+  --text: #101114;
+  --muted: #6b7280;
+  --primary: #fe2c55; /* tiktok pinkish */
+  --radius: 14px;
+  --shadow: 0 2px 8px rgba(0,0,0,.06);
+  --gold1: #FFD36A;
+  --gold2: #F6A800;
+  --gold3: #E39C00;
+}
+
+.app { min-height: 100%; display: flex; flex-direction: column; }
+
+.app-header {
+  position: sticky; top: 0; z-index: 20;
+  display: grid; grid-template-columns: 44px 1fr 44px;
+  align-items: center; gap: 8px;
+  background: var(--card);
+  padding: 10px 12px; box-shadow: var(--shadow);
+}
+.app-header h1 { font-size: 18px; margin: 0; text-align: center; }
+.icon-btn { width: 36px; height: 36px; border: 0; background: transparent; border-radius: 10px; }
+.icon-btn:active { background: #f0f0f0; }
+.chevron-left { font-size: 26px; line-height: 36px; display: inline-block; }
+.header-actions { display: flex; justify-content: center; align-items: center; }
+
+.content { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+
+.card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px; }
+.card-gray { background: var(--card-gray); }
+.section-title { margin: 0 0 10px; font-size: 16px; }
+
+.balance-card { padding: 12px 14px; }
+.balance-row { display: flex; align-items: center; justify-content: space-between; }
+.balance-label { color: var(--muted); }
+.balance-value { font-weight: 700; display: flex; align-items: center; gap: 8px; }
+
+.coin-icon { display: inline-flex; align-items: center; justify-content: center; }
+.coin-icon.small svg { width: 18px; height: 18px; }
+.coin-svg { display: block; }
+
+.packs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.pack {
+  background: #f4f5f7; border-radius: 12px; padding: 10px; text-align: center;
+  border: 2px solid transparent; cursor: pointer; user-select: none;
+}
+.pack:hover { filter: brightness(0.98); }
+.pack.active { background: #fff; border-color: #ffdae6; box-shadow: 0 0 0 2px #ffd9e4 inset; }
+.pack .coins { font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.pack .coins .num { font-size: 15px; }
+.pack .price { color: var(--muted); margin-top: 4px; font-size: 13px; }
+
+.custom-wrap { margin-top: 10px; }
+.field { display: grid; gap: 6px; }
+.field span { color: var(--muted); font-size: 13px; }
+.field input {
+  width: 100%; height: 44px; border-radius: 12px; border: 1px solid #e5e7eb; padding: 0 12px; outline: none;
+  font-size: 16px; background: #fff;
+}
+.field input:focus { border-color: #c084fc; box-shadow: 0 0 0 3px rgba(192,132,252,.2); }
+
+.tip { color: var(--muted); font-size: 12px; margin: 12px 0 0; }
+.tip a { color: #2563eb; text-decoration: none; }
+
+.footer {
+  position: sticky; bottom: 0; z-index: 20; background: var(--card);
+  padding: 10px 12px 16px; box-shadow: 0 -4px 16px rgba(0,0,0,.06);
+}
+.price-summary { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.summary-left { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.summary-right { font-weight: 700; }
+
+.btn { width: 100%; height: 48px; border-radius: 14px; border: 0; cursor: pointer; font-weight: 700; font-size: 16px; }
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:disabled { opacity: .6; cursor: not-allowed; }
+.btn-secondary { background: #111; color: #fff; border-radius: 12px; height: 42px; padding: 0 16px; width: auto; }
+
+/* Send panel */
+#send-panel .send-title { font-weight: 600; margin-bottom: 10px; }
+
+/* Modal */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: grid; place-items: end center; padding: 16px; }
+.modal { width: 100%; max-width: 520px; background: #fff; border-radius: 16px 16px 0 0; box-shadow: var(--shadow); padding: 16px; }
+.modal-header { display: flex; align-items: center; justify-content: center; }
+.modal-title { font-weight: 700; font-size: 18px; }
+.modal-body { color: #222; text-align: center; }
+.countdown { font-size: 28px; font-weight: 800; margin-top: 6px; }
+.modal-footer { display: flex; justify-content: center; padding-top: 8px; }
+
+/* Mobile first already, but ensure sensible max width */
+@media (min-width: 720px) {
+  .app { align-items: center; }
+  .content, .footer { width: 420px; }
+}

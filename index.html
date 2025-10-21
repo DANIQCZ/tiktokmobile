@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Získej Mince</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <button class="icon-btn" aria-label="Zpět" onclick="history.back()">
+          <span class="chevron-left">‹</span>
+        </button>
+        <h1>Získej Mince</h1>
+        <div class="header-actions">
+          <button class="icon-btn" aria-label="Moje transakce">⎘</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- SEND TO SOMEONE PANEL -->
+        <section class="card card-gray" id="send-panel">
+          <div class="send-row">
+            <div class="send-title">Poslat někomu jinému</div>
+          </div>
+          <label class="field">
+            <span>Uživatelské jméno</span>
+            <input id="usernameInput" type="text" inputmode="text" placeholder="např. @uzivatel" />
+          </label>
+        </section>
+
+        <!-- BALANCE -->
+        <section class="card balance-card">
+          <div class="balance-row">
+            <div class="balance-label">Zůstatek mincí</div>
+            <div class="balance-value">
+              <span class="coin-icon" aria-hidden="true"> 
+                <!-- Gold coin inline SVG -->
+                <svg viewBox="0 0 48 48" width="24" height="24" class="coin-svg">
+                  <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#FFD36A"/>
+                      <stop offset="100%" stop-color="#F6A800"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="24" cy="24" r="22" fill="url(#g)" stroke="#E39C00" stroke-width="2" />
+                  <!-- t-like glyph -->
+                  <path d="M23 12h6a2 2 0 0 1 0 4h-4v10a8 8 0 1 1-6-7.746V16a4 4 0 0 1 4-4Z" fill="#fff"/>
+                </svg>
+              </span>
+              <span id="balanceValue">0</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOP UP -->
+        <section class="card" id="topup-card">
+          <h2 class="section-title">Dobít</h2>
+          <div class="packs-grid" id="packsGrid"><!-- injected by JS --></div>
+
+          <div class="custom-wrap" id="customWrap" hidden>
+            <label class="field">
+              <span>Vlastní množství mincí</span>
+              <input id="customCoins" type="number" min="1" step="1" placeholder="Např. 123" />
+            </label>
+          </div>
+
+          <p class="tip">Zkus dobíjet na <a href="https://www.tiktok.com/coin" target="_blank" rel="noopener noreferrer">tiktok.com/coin</a> a ušetři 25 %.</p>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="price-summary">
+          <div class="summary-left">
+            <span class="coin-icon small">
+              <svg viewBox="0 0 48 48" width="18" height="18" class="coin-svg">
+                <defs>
+                  <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FFD36A"/>
+                    <stop offset="100%" stop-color="#F6A800"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="24" cy="24" r="22" fill="url(#g2)" stroke="#E39C00" stroke-width="2" />
+                <path d="M23 12h6a2 2 0 0 1 0 4h-4v10a8 8 0 1 1-6-7.746V16a4 4 0 0 1 4-4Z" fill="#fff"/>
+              </svg>
+            </span>
+            <span id="selectedCoins">0</span>
+          </div>
+          <div class="summary-right">
+            <span id="selectedPrice">$0.00</span>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="topupBtn">Dobít</button>
+      </footer>
+
+      <!-- Confirmation Modal -->
+      <div class="modal-backdrop" id="confirmModal" hidden>
+        <div class="modal">
+          <div class="modal-header">
+            <div class="modal-title">Posláno</div>
+          </div>
+          <div class="modal-body">
+            <p>
+              Platba odeslána uživateli <strong id="confirmUser">@username</strong>.
+            </p>
+            <p>
+              Bude obdrženo do 5 minut.
+            </p>
+            <div class="countdown" id="countdown">05:00</div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" id="closeModalBtn">Zavřít</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
